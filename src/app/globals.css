@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: rgb(33, 33, 29);
+  --color-brand-accent: rgb(182, 228, 2);
+  --color-neutral-background: rgb(243, 239, 235);
+  --color-neutral-surface: rgb(253, 252, 251);
+  --color-neutral-muted: rgb(194, 191, 188);
+  --color-text-primary: rgb(33, 33, 29);
+  --color-text-secondary: rgb(70, 70, 67);
+  --color-text-muted: rgb(144, 144, 142);
+  --color-text-on-dark: rgb(246, 245, 238);
+
+  --font-sans: "Inter", "sans-serif";
+
+  --spacing-xs: 12px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 96px;
+  --spacing-xxl: 128px;
+
+  --radius-capsule: 128px;
+
+  --shadow-nav: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+@layer base {
+  body { @apply antialiased; }
+}
+
+.animate-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.nav-link-hover {
+  position: absolute;
+  inset: 0;
+  background: var(--color-neutral-background);
+  opacity: 0;
+  transition: all 0.3s;
+  border-radius: 6px;
+}
+.navbar-menu_item:hover .nav-link-hover {
+  opacity: 1;
+}
+
+.custom-scrollbar::-webkit-scrollbar { display: none; }
+.custom-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out;
+}
+.accordion-item.active .accordion-content {
+  max-height: 200px;
+}
+.accordion-item.active .accordion-title {
+  color: var(--color-text-primary);
+  opacity: 1;
+}
+.accordion-item:not(.active) .accordion-title {
+  color: var(--color-text-secondary);
+  opacity: 0.5;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marquee 40s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
